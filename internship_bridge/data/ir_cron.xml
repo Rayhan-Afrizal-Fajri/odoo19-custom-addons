@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Scheduled Action yang mengirim peserta ke Project C.
+
+        Sengaja dinonaktifkan (active=False) supaya modul yang baru diinstal
+        tidak terus-menerus menembak URL yang belum ada. Aktifkan lewat:
+        Settings > Technical > Automation > Scheduled Actions.
+
+        Menjalankan pengiriman lewat cron, bukan langsung saat record disimpan,
+        membuat Odoo tidak ikut tertahan saat Project C sedang lambat atau mati.
+    -->
+    <record id="ir_cron_push_participants" model="ir.cron">
+        <field name="name">Internship: Kirim Peserta ke Project C</field>
+        <field name="model_id" ref="internship_core.model_internship_participant"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_push_pending()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>

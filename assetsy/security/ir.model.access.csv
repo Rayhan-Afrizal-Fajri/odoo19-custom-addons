@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_asset_category,asset.category,model_asset_category,,1,1,1,1
+access_asset_equipment,asset.equipment,model_asset_equipment,,1,1,1,1
+access_asset_allocation,asset.allocation,model_asset_allocation,,1,1,1,1
+

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_internship_program,internship.program,model_internship_program,,1,1,1,1
+access_internship_curriculum,internship.curriculum,model_internship_curriculum,,1,1,1,1
+access_internship_type,internship.type,model_internship_type,,1,1,1,1
+access_internship_mentor,internship.mentor,model_internship_mentor,,1,1,1,1
+access_internship_participant,internship.participant,model_internship_participant,,1,1,1,1
+access_internship_evaluation,internship.evaluation,model_internship_evaluation,,1,1,1,1
+access_internship_certificate,internship.certificate,model_internship_certificate,,1,1,1,1

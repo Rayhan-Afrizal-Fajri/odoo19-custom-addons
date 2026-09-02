@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================================== -->
+    <!-- 1. VIEW UNTUK ASSET EQUIPMENT (ASET KANTOR) -->
+    <!-- ========================================== -->
+
+    <record id="view_asset_equipment_tree" model="ir.ui.view">
+        <field name="name">asset.equipment.tree</field>
+        <field name="model">asset.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Aset Kantor">
+                <field name="asset_number" />
+                <field name="name" />
+                <field name="category_id" />
+                <field name="purchase_value" />
+                <field name="state" widget="badge" 
+                    decoration-success="state == 'available'"
+                    decoration-info="state == 'allocated'"
+                    decoration-danger="state == 'broken'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_equipment_form" model="ir.ui.view">
+        <field name="name">asset.equipment.form</field>
+        <field name="model">asset.equipment</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="available,allocated,maintenance,broken" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="asset_number" />
+                            <field name="category_id" />
+                        </group>
+                        <group>
+                            <field name="purchase_date" />
+                            <field name="purchase_value" />
+                            <field name="current_assignee_id" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ========================================== -->
+    <!-- 2. VIEW UNTUK KATEGORI ASET -->
+    <!-- ========================================== -->
+
+    <record id="view_asset_category_tree" model="ir.ui.view">
+        <field name="name">asset.category.tree</field>
+        <field name="model">asset.category</field>
+        <field name="arch" type="xml">
+            <list string="Kategori Aset">
+                <field name="code" />
+                <field name="name" />
+                <field name="description" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_category_for" model="ir.ui.view">
+        <field name="name">asset.category.form</field>
+        <field name="model">asset.category</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="code" />
+                        <field name="description" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- 3. VIEW UNTUK PEMINJAMAN ASET -->
+    <!-- ========================================== -->
+
+    <record id="view_asset_allocation_tree" model="ir.ui.view">
+        <field name="name">asset.allocation.tree</field>
+        <field name="model">asset.allocation</field>
+        <field name="arch" type="xml">
+            <list string="Peminjaman Aset">
+                <field name="name" />
+                <field name="asset_id" />
+                <field name="employee_id" />
+                <field name="checkout_date" />
+                <field name="expected_return_date" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_allocation_form" model="ir.ui.view">
+        <field name="name">asset.allocation.form</field>
+        <field name="model">asset.allocation</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="asset_id" />
+                            <field name="employee_id" />
+                        </group>
+                        <group>
+                            <field name="checkout_date" />
+                            <field name="expected_return_date" />
+                            <field name="actual_return_date" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================================== -->
+    <!-- MENU STRUCTURE (NAVIGASI UTAMA) -->
+    <!-- ========================================== -->
+
+    <!-- Action untuk tabel Aset Kantor -->
+    <record id="action_asset_equipment" model="ir.actions.act_window">
+        <field name="name">Aset Kantor</field>
+        <field name="res_model">asset.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada data aset. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <!-- Action untuk tabel kategori Aset -->
+    <record id="action_asset_category" model="ir.actions.act_window">
+        <field name="name">Kategori Aset</field>
+        <field name="res_model">asset.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Action untuk tabel Peminjaman -->
+    <record id="action_asset_allocation" model="ir.actions.act_window">
+        <field name="name">Peminjaman Aset</field>
+        <field name="res_model">asset.allocation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ========================================== -->
+    <!-- 2. MENU HIERARCHY (Tampilan di Sidebar) -->
+    <!-- ========================================== -->
+    
+
+    <!-- Root Menu (Menu Utama di Sidebar Kiri Odoo) -->
+    <menuitem id="menu_assetsy_root"
+              name="Assetsy"
+              sequence="10"/>
+
+    <!-- Submenu: Management (Parent untuk data aset & peminjaman) -->
+    <menuitem id="menu_asset_equipment_item"
+              name="Daftar Aset"
+              parent="menu_assetsy_root"
+              action="action_asset_equipment"
+              sequence="10"/>
+
+    <!-- Menu Item: Data Aset -->
+    <menuitem id="menu_asset_allocation_item"
+              name="Peminjaman"
+              parent="menu_assetsy_root"
+              action="action_asset_allocation"
+              sequence="20"/>
+
+    <!-- Menu Item: Kategori -->
+    <menuitem id="menu_asset_category_item"
+              name="Kategori"
+              parent="menu_assetsy_root"
+              action="action_asset_category"
+              sequence="30"/>
+
+</odoo>

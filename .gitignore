@@ -1,0 +1,22 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Konfigurasi & kredensial: jangan pernah di-commit ---
+odoo.conf
+*.conf
+.env
+*.key
+
+# --- Editor & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+.~lock.*
+
+# --- Log & data lokal ---
+*.log
+filestore/

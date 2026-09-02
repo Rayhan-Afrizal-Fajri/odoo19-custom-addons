@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_internship_program_tree" model="ir.ui.view">
+        <field name="name">internship.program.tree</field>
+        <field name="model">internship.program</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Program Internship">
+                <field name="name" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="quota" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+</odoo>

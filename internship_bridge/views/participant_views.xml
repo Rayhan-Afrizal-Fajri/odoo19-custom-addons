@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Form view peserta lengkap dengan status integrasi, supaya alur
+        outbound bisa diuji dari UI tanpa perlu menunggu cron.
+    -->
+    <record id="view_internship_participant_form" model="ir.ui.view">
+        <field name="name">internship.participant.form</field>
+        <field name="model">internship.participant</field>
+        <field name="arch" type="xml">
+            <form string="Peserta Internship">
+                <header>
+                    <button name="action_push_to_project_c"
+                            type="object"
+                            string="Kirim ke Project C"
+                            class="btn-primary"/>
+                    <field name="sync_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Data Peserta">
+                            <field name="name"/>
+                            <field name="external_ref"/>
+                            <field name="educational_status"/>
+                            <field name="institution_name"/>
+                            <field name="major"/>
+                            <field name="state"/>
+                        </group>
+                        <group string="Penempatan">
+                            <field name="internship_type_id"/>
+                            <field name="program_id"/>
+                            <field name="mentor_id"/>
+                        </group>
+                    </group>
+                    <group string="Status Integrasi">
+                        <field name="sync_date"/>
+                        <field name="sync_error"
+                               invisible="sync_state != 'failed'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_internship_participant_list" model="ir.ui.view">
+        <field name="name">internship.participant.list</field>
+        <field name="model">internship.participant</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Peserta Internship">
+                <field name="name"/>
+                <field name="external_ref"/>
+                <field name="institution_name"/>
+                <field name="program_id"/>
+                <field name="state"/>
+                <field name="sync_state"
+                       decoration-success="sync_state == 'done'"
+                       decoration-danger="sync_state == 'failed'"
+                       decoration-muted="sync_state == 'pending'"
+                       widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

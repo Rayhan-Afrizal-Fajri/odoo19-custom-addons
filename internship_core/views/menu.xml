@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================================== -->
+    <!-- ACTIONS -->
+    <!-- ========================================== -->
+    <record id="action_internship_program" model="ir.actions.act_window">
+        <field name="name">Program Internship</field>
+        <field name="res_model">internship.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada data program. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <record id="action_internship_curriculum" model="ir.actions.act_window">
+        <field name="name">Kurikulum Internship</field>
+        <field name="res_model">internship.curriculum</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada data kurikulum. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <record id="action_internship_type" model="ir.actions.act_window">
+        <field name="name">Tipe Internship</field>
+        <field name="res_model">internship.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada tipe internship. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <record id="action_internship_mentor" model="ir.actions.act_window">
+        <field name="name">Mentor Internship</field>
+        <field name="res_model">internship.mentor</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada data mentor. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <record id="action_internship_participant" model="ir.actions.act_window">
+        <field name="name">Peserta Internship</field>
+        <field name="res_model">internship.participant</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada data peserta internship. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <record id="action_internship_evaluation" model="ir.actions.act_window">
+        <field name="name">Evaluasi Internship</field>
+        <field name="res_model">internship.evaluation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada evaluasi internship. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <record id="action_internship_certificate" model="ir.actions.act_window">
+        <field name="name">Sertifikat Internship</field>
+        <field name="res_model">internship.certificate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada sertifikat internship. Silakan buat baru!
+            </p>
+        </field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- MENUS -->
+    <!-- ========================================== -->
+    <menuitem
+        id="menu_internship_core_root"
+        name="Internship Core"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_internship_program_item"
+        name="Daftar Program"
+        action="action_internship_program"
+        parent="menu_internship_core_root"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_internship_curriculum_item"
+        name="Daftar Kurikulum"
+        action="action_internship_curriculum"
+        parent="menu_internship_core_root"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_internship_type_item"
+        name="Daftar Jenis Internship"
+        action="action_internship_type"
+        parent="menu_internship_core_root"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_internship_mentor_item"
+        name="Daftar Mentor"
+        action="action_internship_mentor"
+        parent="menu_internship_core_root"
+        sequence="40"/>
+
+    <menuitem
+        id="menu_internship_participant_item"
+        name="Daftar Peserta"
+        action="action_internship_participant"
+        parent="menu_internship_core_root"
+        sequence="50"/>
+
+    <menuitem
+        id="menu_internship_evaluation_item"
+        name="Daftar Evaluasi"
+        action="action_internship_evaluation"
+        parent="menu_internship_core_root"
+        sequence="60"/>
+
+    <menuitem
+        id="menu_internship_certificate_item"
+        name="Daftar Sertifikat"
+        action="action_internship_certificate"
+        parent="menu_internship_core_root"
+        sequence="70"/>
+
+</odoo>
