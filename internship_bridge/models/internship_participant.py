@@ -27,6 +27,21 @@ class InternshipParticipant(models.Model):
              "record lama alih-alih membuat duplikat.",
     )
 
+    # Satu-satunya jaminan idempotensi yang sesungguhnya.
+    #
+    # search() lalu create() di controller TIDAK cukup: PostgreSQL berjalan
+    # di isolasi READ COMMITTED, jadi dua request bersamaan sama-sama melihat
+    # "belum ada" dan sama-sama meng-INSERT. Hanya constraint di level
+    # database yang bisa menengahi, karena dia satu-satunya pihak yang
+    # melihat kedua transaksi sekaligus.
+    #
+    # Index parsial: record tanpa external_ref (dibuat manual lewat UI)
+    # tidak ikut terkena, dan boleh sebanyak apa pun.
+    _unique_external_ref = models.UniqueIndex(
+        "(external_ref) WHERE external_ref IS NOT NULL",
+        "Peserta dengan referensi sistem luar ini sudah ada.",
+    )
+
     sync_state = fields.Selection(
         [
             ('pending', 'Menunggu Dikirim'),
