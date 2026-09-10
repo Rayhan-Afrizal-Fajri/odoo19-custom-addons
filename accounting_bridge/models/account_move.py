@@ -9,21 +9,21 @@ class AccountMove(models.Model):
     external_system = fields.Char(
         string="Nama Sistem Pengirim",
         copy=False,
-        readonly=True
+        readonly=True,
         help="Nama sistem pengirim misal: HRIS, SALES_APP.",
     )
 
     external_ref = fields.Char(
         string="Ref Sistem Luar",
         copy=False,
-        readonly=True
+        readonly=True,
         help="ID unik dokumen dari sistem luar untuk penanda idempotensi",
     )
 
     payload_hash = fields.Char(
         string="Payload Hash",
         copy=False,
-        readonly=True
+        readonly=True,
         help="Fingerprint payload JSON yang eerakhir diterima. Dipakai "
              "Untuk membedakan retry (payload lama) dari update "
              "(payload berbeda). Ini arsip dari apa yang dikirim, bukan "
@@ -31,6 +31,6 @@ class AccountMove(models.Model):
     )
 
     _unique_external_document = models.UniqueIndex(
-        "(external_ref, external_system) "
+        "(external_ref, external_system)    "
         "WHERE external_ref IS NOT NULL AND external_system IS NOT NULL"
-    )
+    )   
