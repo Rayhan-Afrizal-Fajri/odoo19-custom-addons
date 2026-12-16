@@ -54,7 +54,7 @@
                         <field name="last_error" nolabel="1"/>
                     </group>
                     <group string="Payload (snapshot)">
-                        <field name="payload_pretty" nolabel="1" readonly="1" widget="ace" options="{'mode': 'json'}"/>
+                        <field name="payload_pretty" nolabel="1" readonly="1" widget="ace" options="{'mode': 'javascript'}"/>
                     </group>
                 </sheet>
             </form>
