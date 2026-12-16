@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_outbox" model="ir.ui.view">
+        <field name="name">stock.picking.form.outbox</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!-- Hanya manager: tombol membuka model outbox yang aksesnya terbatas. -->
+                <button name="action_view_outbox" type="object" class="oe_stat_button"
+                        icon="fa-cloud-upload" groups="stock.group_stock_manager"
+                        invisible="outbox_count == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Outbox</span>
+                        <field name="outbox_state" class="o_stat_value"/>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <!-- Info status kirim untuk semua user stock (compute sudo, read-only). -->
+                <field name="outbox_state" string="Outbox Status" widget="badge"
+                       invisible="not outbox_state"
+                       decoration-success="outbox_state == 'sent'"
+                       decoration-warning="outbox_state in ('pending', 'failed')"
+                       decoration-danger="outbox_state == 'dead'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

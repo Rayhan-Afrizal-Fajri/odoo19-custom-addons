@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_outbox" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.transfer.outbox</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='operations_setting_container']" position="after">
+                <block title="Transfer Outbox" name="transfer_outbox_setting_container">
+                    <setting id="transfer_outbox_active" string="Kirim Internal Transfer ke Sistem Luar"
+                             help="Internal transfer yang selesai dikirim lewat cron ke endpoint di bawah. Default nonaktif.">
+                        <field name="outbox_active"/>
+                        <div class="content-group mt16" invisible="not outbox_active">
+                            <div class="row mt8">
+                                <label for="outbox_endpoint_url" class="col-lg-3 o_light_label"/>
+                                <field name="outbox_endpoint_url" placeholder="https://example.com/webhook"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="outbox_token" class="col-lg-3 o_light_label"/>
+                                <field name="outbox_token" password="True"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="outbox_batch_size" class="col-lg-3 o_light_label"/>
+                                <field name="outbox_batch_size"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="outbox_max_attempts" class="col-lg-3 o_light_label"/>
+                                <field name="outbox_max_attempts"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="transfer_outbox_filter" string="Filter Operation Type"
+                             help="Pilih internal transfer mana yang dicatat ke outbox.">
+                        <field name="outbox_filter_mode"/>
+                        <div class="content-group mt16" invisible="outbox_filter_mode != 'selected'">
+                            <field name="outbox_picking_type_ids" widget="many2many_tags"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
